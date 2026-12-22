@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17324d">
+<title>Painful Arthroplasty Navigator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">ORTHOPAEDIC INTELLIGENCE PLATFORM</div>
+  <h1>ناوبر آرتروپلاستی دردناک</h1>
+  <p>Painful Arthroplasty Navigator</p>
+</header>
+
+<main>
+
+<div class="safety">
+<strong>نسخه آزمایشی</strong>
+<p>این ابزار هنوز اعتبارسنجی بالینی نشده است. فقط از اطلاعات ساختگی استفاده کنید.</p>
+</div>
+
+<section class="card">
+<h2>۱. انتخاب مفصل</h2>
+<div class="joint-grid">
+<button onclick="selectJoint('TKA',this)">TKA</button>
+<button onclick="selectJoint('THA',this)">THA</button>
+<button onclick="selectJoint('TSA',this)">TSA</button>
+<button onclick="selectJoint('RSA',this)">RSA</button>
+</div>
+<p id="jointStatus">هنوز مفصلی انتخاب نشده است.</p>
+</section>
+
+<section class="card">
+<h2>۲. مشخصات بیمار آزمایشی</h2>
+
+<label>شناسه بیمار
+<input id="patientID" placeholder="Demo-001">
+</label>
+
+<label>زمان سپری‌شده از جراحی
+<input id="postopTime" placeholder="مثلاً ۸ ماه">
+</label>
+
+<label>زمان شروع درد
+<select id="painOnset">
+<option value="">انتخاب کنید</option>
+<option>از ابتدا پس از جراحی</option>
+<option>پس از یک دوره بدون درد</option>
+<option>شروع تدریجی</option>
+<option>شروع ناگهانی</option>
+</select>
+</label>
+
+<label>شدت درد از صفر تا ۱۰
+<input id="painScore" type="number" min="0" max="10">
+</label>
+
+<label>محل درد
+<input id="painLocation" placeholder="محل دقیق درد">
+</label>
+
+<label>روند درد
+<select id="painTrend">
+<option value="">انتخاب کنید</option>
+<option>بهبود یابنده</option>
+<option>ثابت</option>
+<option>پیشرونده</option>
+<option>متناوب</option>
+</select>
+</label>
+</section>
+
+<section class="card">
+<h2>۳. علائم هشدار</h2>
+
+<label class="check"><input type="checkbox" class="redflag"> تب یا لرز</label>
+<label class="check"><input type="checkbox" class="redflag"> ترشح یا مشکل زخم</label>
+<label class="check"><input type="checkbox" class="redflag"> درد حاد و افزایش ناگهانی</label>
+<label class="check"><input type="checkbox" class="redflag"> ناتوانی جدید در تحمل وزن</label>
+<label class="check"><input type="checkbox" class="redflag"> تورم شدید یا علائم سیستمیک</label>
+
+</section>
+
+<section class="card">
+<h2>۴. ارزیابی اولیه</h2>
+<button class="primary" onclick="evaluateCase()">ارزیابی اطلاعات ثبت‌شده</button>
+<div id="result"></div>
+</section>
+
+</main>
+
+<footer>
+Designed for Orthopaedic Clinical Decision Support
+<br>
+Prototype v0.1
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
